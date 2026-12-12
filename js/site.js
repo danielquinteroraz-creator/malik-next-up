@@ -328,9 +328,34 @@
   const route = $('.field-route', field);
   const photos = $$('.run-photo img', field);
 
-  responsive.add('(min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
+  responsive.add('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('horizontal-run');
     const distance = () => field.scrollWidth - $('.field-window').clientWidth;
+    const stops = $$('.stop', field);
+    const yardage = $('.yardage', route);
+    const stopPositions = [10, 24, 38, 66, 86];
+    let currentStop = -1;
+    let previousYard = -1;
+
+    function markProgress(progress) {
+      // The route starts at 3% and ends at 93%. Each 14% of field width equals ten yards.
+      const position = 3 + progress * 90;
+      const yard = Math.round(10 + (position - 10) / 1.4);
+      if (yard !== previousYard) {
+        yardage.textContent = 'YD ' + String(yard).padStart(2, '0');
+        previousYard = yard;
+      }
+
+      const nearestStop = stopPositions.reduce((nearest, stop, index) =>
+        Math.abs(position - stop) < Math.abs(position - stopPositions[nearest]) ? index : nearest, 0);
+      if (nearestStop !== currentStop) {
+        stops[currentStop]?.classList.remove('is-current');
+        stops[nearestStop].classList.add('is-current');
+        currentStop = nearestStop;
+      }
+    }
+
+    markProgress(0);
     const fieldLoader = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       photos.forEach(photo => { photo.loading = 'eager'; });
@@ -338,18 +363,19 @@
     }, { rootMargin: '350px 0px' });
     fieldLoader.observe(stage);
     const travel = gsap.timeline({
+      onUpdate() { markProgress(this.progress()); },
       scrollTrigger: { trigger: stage, start: 'top top', end: () => '+=' + distance(), pin: true, scrub: .45, invalidateOnRefresh: true }
     });
     travel.to(field, { x: () => -distance(), ease: 'none' }, 0)
-      .fromTo(route, { '--progress': 0 }, { '--progress': 1, ease: 'none' }, 0)
-      .fromTo(photos, { xPercent: -2.5 }, { xPercent: 2.5, ease: 'none' }, 0);
+      .fromTo(route, { '--progress': 0 }, { '--progress': 1, ease: 'none' }, 0);
     return () => {
       fieldLoader.disconnect();
+      stops[currentStop]?.classList.remove('is-current');
       document.documentElement.classList.remove('horizontal-run');
     };
   });
 
-  responsive.add('(max-width: 900px) and (prefers-reduced-motion: no-preference), (max-height: 639px) and (prefers-reduced-motion: no-preference)', () => {
+  responsive.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 639px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo(route, { '--progress': 0 }, {
       '--progress': 1, ease: 'none',
       scrollTrigger: { trigger: field, start: 'top 75%', end: 'bottom 55%', scrub: true }
@@ -362,8 +388,12 @@
     }
   });
 
-  responsive.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-    const removeListeners = $$('.button.primary').map(button => {
+  responsive.add({
+    pointer: '(pointer: fine) and (prefers-reduced-motion: no-preference)',
+    desktop: '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  }, ({ conditions }) => {
+    const selector = conditions.desktop ? '.button.primary, .join-grid .button' : '.button.primary';
+    const removeListeners = $$(selector).map(button => {
       const x = gsap.quickTo(button, 'x', { duration: .28, ease: 'power2.out' });
       const y = gsap.quickTo(button, 'y', { duration: .28, ease: 'power2.out' });
       const move = event => {

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title">
+  <title id="title">NEXT UP story template, Malik Mustapha Foundation campaign concept</title>
+  <style>
+    @font-face{font-family:Big Shoulders;src:url('../fonts/BigShouldersDisplay.ttf') format('truetype');font-weight:100 900}
+    .label{font: 23px monospace;letter-spacing:3px;fill:#e3b85c}
+    .type{font: 800 60px "Big Shoulders","Arial Narrow",sans-serif;fill:#f2eee6}
+  </style>
+  <rect width="1080" height="1920" fill="#0a0a0a"/>
+  <path d="M850 0H1080V1920H290Z" fill="#c8102e"/>
+  <path d="M58 55H1022V1865H58Z" fill="none" stroke="#f2eee6" stroke-opacity=".44"/>
+  <path d="M998 145v32m0 14v32m0 14v32m0 14v32m0 14v32m0 14v32m0 14v32m0 14v32m0 14v32m0 14v32" stroke="#f2eee6" stroke-opacity=".58" stroke-width="2"/>
+  <text x="101" y="100" class="label">MALIK MUSTAPHA FOUNDATION</text>
+  <g transform="translate(101 425) scale(2.95)" color="#f2eee6"><path d="M0 0h24l22 58V0h23v100H46L23 44v56H0zm82 0h61v21h-36v17h31v21h-31v20h36v21H82zm68 0h25l12 29 13-29h25l-26 49 27 51h-26l-13-29-13 29h-25l26-51zm79 0h66v21h-20v79h-26V21h-20zM2 117h25v68h24v-68h25v73c0 18-9 27-27 27H29C11 217 2 208 2 190zm88 0h48c17 0 26 9 26 25v16c0 16-9 25-26 25h-23v34H90zm25 21v24h23v-24zM176 193h24v24h-24z" fill="currentColor"/></g>
+  <text x="101" y="1615" class="type" textLength="835" lengthAdjust="spacingAndGlyphs">From Charlotte to the League — and back.</text>
+  <text x="101" y="1818" class="label">#NEXTUP</text>
+</svg>
